@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Category Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 1023px) {
+            .grid-active-mode {
+                height: 40vh !important;
+            }
+
+            .panel-active-mode {
+                height: 60vh !important;
+                display: flex !important;
+            }
+        }
+
+        .side-panel {
+            transition: all 0.4s ease;
+            display: none;
+        }
+
+        .side-panel.active {
+            display: flex;
+        }
+
+        .gallery-card.active {
+            ring: 4px solid #4f46e5;
+            opacity: 0.7;
+        }
+
+        .suggestion-img {
+            transition: transform 0.2s;
+        }
+
+        .suggestion-img:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-100 overflow-hidden">
+
+    <section class="h-screen flex flex-col p-2 md:p-4">
+        <div class="flex flex-col lg:flex-row gap-4 h-full w-full max-w-7xl mx-auto">
+
+            <!-- DETAIL PANEL -->
+            <aside id="side-panel"
+                class="side-panel order-1 lg:order-2 w-full lg:w-[450px] bg-white rounded-3xl shadow-2xl flex-col overflow-hidden border border-slate-200">
+                <div class="p-4 flex justify-between items-center border-b bg-white sticky top-0 z-10">
+                    <span id="panel-category-badge"
+                        class="px-3 py-1 bg-indigo-100 text-indigo-600 text-[10px] font-bold rounded-full uppercase tracking-widest">Category</span>
+                    <button onclick="closeSidePanel()" class="p-2 hover:bg-slate-100 rounded-full text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="flex-1 overflow-y-auto p-5 custom-scroll">
+                    <div class="rounded-2xl overflow-hidden mb-5 shadow-inner bg-slate-50">
+                        <img id="panel-main-img" src="" class="w-full h-auto object-contain max-h-[250px] lg:max-h-none"
+                            alt="Main View">
+                    </div>
+
+                    <h3 id="panel-title" class="text-2xl font-extrabold text-slate-900 leading-tight"></h3>
+                    <p id="panel-desc" class="text-slate-500 text-sm mt-3 mb-8 leading-relaxed"></p>
+
+                    <!-- DYNAMIC SUGGESTIONS SECTION -->
+                    <div class="border-t pt-6">
+                        <h4 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Aapko ye bhi pasand
+                            aayega</h4>
+                        <div id="suggestions-grid" class="grid grid-cols-3 gap-3">
+                            <!-- JS se images yahan aayengi -->
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- MAIN GALLERY GRID -->
+            <div id="grid-container"
+                class="order-2 lg:order-1 flex-1 bg-white rounded-3xl shadow-lg p-5 overflow-y-auto custom-scroll transition-all">
+                <div class="flex flex-col mb-6">
+                    <h2 class="text-2xl font-black text-slate-800">Mix Gallery</h2>
+                    <p class="text-slate-400 text-xs">Kisi bhi image par click karein usi category ki aur images dekhne
+                        ke liye</p>
+                </div>
+
+                <div id="image-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                    <!-- Images content loaded via JS for easy management -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        // Data Store
+        const allImages = [
+            { id: 1, type: 'cars', title: 'Sports Red Car', desc: 'Fastest sports car in the city.', url: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600' },
+            { id: 2, type: 'cars', title: 'Classic Vintage', desc: 'The old gold charm.', url: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600' },
+            { id: 3, type: 'cars', title: 'Luxury Sedan', desc: 'Comfort and class combined.', url: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600' },
+            { id: 4, type: 'fruits', title: 'Fresh Oranges', desc: 'Organic citrus fruits.', url: 'https://images.unsplash.com/photo-1557800636-894a64c1696f?w=600' },
+            { id: 5, type: 'fruits', title: 'Mixed Berries', desc: 'Sweet and sour collection.', url: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600' },
+            { id: 6, type: 'animals', title: 'Royal Bengal Tiger', desc: 'The king of the jungle.', url: 'https://images.unsplash.com/photo-1508817628294-5a453fa0b8fb?w=600' },
+            { id: 7, type: 'animals', title: 'Golden Retriever', desc: 'Mans best friend.', url: 'https://images.unsplash.com/photo-1552053831-71594a27632d?w=600' },
+            { id: 8, type: 'animals', title: 'Desert Camel', desc: 'Surviving the sands.', url: 'https://images.unsplash.com/photo-1455218873509-8097305ee378?w=600' },
+            { id: 9, type: 'cars', title: 'Neon Supercar', desc: 'Night life on wheels.', url: 'https://images.unsplash.com/photo-1542281286-9e0a16bb7366?w=600' },
+            { id: 10, type: 'fruits', title: 'Green Apple', desc: 'Healthy and crunchy.', url: 'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=600' }
+        ];
+
+        const grid = document.getElementById('image-grid');
+        const sidePanel = document.getElementById('side-panel');
+        const gridContainer = document.getElementById('grid-container');
+        const panelImg = document.getElementById('panel-main-img');
+        const panelTitle = document.getElementById('panel-title');
+        const panelDesc = document.getElementById('panel-desc');
+        const panelBadge = document.getElementById('panel-category-badge');
+        const suggestionsGrid = document.getElementById('suggestions-grid');
+
+        // Initial Load
+        function initGallery() {
+            grid.innerHTML = allImages.map(img => `
+                <div class="gallery-card relative aspect-square cursor-pointer overflow-hidden rounded-2xl group" 
+                     onclick="openGalleryItem(${img.id})">
+                    <img src="${img.url}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition">
+                        <span class="text-[10px] text-white font-bold uppercase">${img.type}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openGalleryItem(id) {
+            const item = allImages.find(x => x.id === id);
+
+            // Update UI
+            panelImg.src = item.url;
+            panelTitle.innerText = item.title;
+            panelDesc.innerText = item.desc;
+            panelBadge.innerText = item.type;
+
+            // Generate Suggestions (Filter same type but not the current ID)
+            const suggestions = allImages.filter(x => x.type === item.type && x.id !== id);
+            suggestionsGrid.innerHTML = suggestions.map(s => `
+                <img onclick="openGalleryItem(${s.id})" 
+                     src="${s.url}" 
+                     class="suggestion-img rounded-xl cursor-pointer aspect-square object-cover shadow-sm hover:shadow-lg border-2 border-transparent hover:border-indigo-500"
+                     title="${s.title}">
+            `).join('');
+
+            // Mobile Handling
+            if (window.innerWidth < 1024) {
+                gridContainer.classList.add('grid-active-mode');
+                sidePanel.classList.add('panel-active-mode', 'active');
+                sidePanel.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                sidePanel.classList.add('active');
+            }
+        }
+
+        function closeSidePanel() {
+            sidePanel.classList.remove('active', 'panel-active-mode');
+            gridContainer.classList.remove('grid-active-mode');
+        }
+
+        initGallery();
+    </script>
+</body>
+
+</html>

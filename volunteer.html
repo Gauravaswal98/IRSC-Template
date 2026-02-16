@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Volunteer | IRSC</title>
+    <link rel="icon" href="./assets/images/IRSC logo.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            deep: '#2D1B4E',
+                            primary: '#7C3AED',
+                            accent: '#F59E0B',
+                            teal: '#00A3B1',
+                            surface: '#FAF9FF',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const slides = document.querySelectorAll('.quote-slide');
+            let currentSlide = 0;
+
+            function showNextSlide() {
+                // Fade out current slide
+                slides[currentSlide].classList.replace('opacity-100', 'opacity-0');
+
+                // Move to next slide index
+                currentSlide = (currentSlide + 1) % slides.length;
+
+                // Fade in next slide
+                slides[currentSlide].classList.replace('opacity-0', 'opacity-100');
+            }
+
+            // Change slide every 5 seconds
+            setInterval(showNextSlide, 5000);
+        });
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(250, 249, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #7C3AED 0%, #00A3B1 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .volunteer-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .volunteer-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(124, 58, 237, 0.1);
+        }
+
+        /* Hide mobile menu initially */
+        #mobile-menu {
+            transition: transform 0.4s ease-in-out;
+        }
+
+        /* Prevent scrolling when menu is open */
+        .menu-open {
+            overflow: hidden;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E2E8F0;
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #CBD5E1;
+        }
+
+        @keyframes slide-loop {
+
+            0%,
+            30% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            33%,
+            63% {
+                transform: translateY(-100%);
+                opacity: 1;
+            }
+
+            66%,
+            96% {
+                transform: translateY(-200%);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .animate-quote-loop {
+            animation: slide-loop 12s cubic-bezier(0.645, 0.045, 0.355, 1) infinite;
+        }
+
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .animate-heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-brand-surface text-brand-deep font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full glass-nav z-[110] border-b border-purple-100 py-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center">
+
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-16 h-16 rounded-full border-2 border-brand-primary p-0.5 overflow-hidden">
+                    <img src="./assets/images/IRSC logo.png" alt="Logo" class="w-full h-full object-cover rounded-full">
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-black tracking-tighter leading-none">IR<span
+                            class="text-brand-primary">SC</span></span>
+                    <span class="text-[14px] font-bold text-slate-600">Inter-Religious
+                        Solidarity Council</span>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-semibold text-[14px] tracking-wide">
+                <a href="index.html" class="hover:text-brand-primary transition-colors">Home</a>
+                <a href="about.html" class="hover:text-brand-primary transition-colors">About</a>
+                <a href="news.html" class="hover:text-brand-primary transition-colors">News</a>
+                <a href="gallery.html" class="hover:text-brand-primary transition-colors">Gallery</a>
+                <a href="events.html" class="hover:text-brand-primary transition-colors">Events</a>
+                <a href="reports.html" class="hover:text-brand-primary transition-colors">Reports</a>
+                <a href="volunteer.html" class="text-brand-primary underline underline-offset-4">Join Us</a>
+                <a href="contact.html" class="hover:text-brand-primary transition-colors">Contact</a>
+
+                <a href="donate.html"
+                    class="bg-brand-accent text-white px-6 py-2.5 rounded-full font-bold shadow-lg shadow-orange-200 hover:bg-brand-deep hover:shadow-none transition-all">
+                    <i class="fa-solid fa-hand-holding-heart group-hover:rotate-6 transition-transform"></i>
+                    </i> Donate
+                </a>
+            </div>
+
+            <button id="menu-toggle" class="lg:hidden p-2 text-brand-deep focus:outline-none" aria-label="Toggle Menu">
+                <svg id="menu-icon" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7">
+                    </path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-brand-deep z-[105] flex flex-col items-center justify-center -translate-x-full lg:hidden">
+        <div class="flex flex-col gap-8 text-center text-white text-2xl font-bold">
+            <a href="index.html" class="hover:text-brand-accent transition-colors" onclick="toggleMenu()">Home</a>
+            <a href="about.html" class="hover:text-brand-accent transition-colors" onclick="toggleMenu()">About</a>
+            <a href="news.html" class="hover:text-brand-accent transition-colors" onclick="toggleMenu()">News</a>
+            <a href="gallery.html" class="hover:text-brand-accent transition-colors" onclick="toggleMenu()">Gallery</a>
+            <a href="events.html" class="hover:text-brand-accent transition-colors" onclick="toggleMenu()">Events</a>
+            <a href="reports.html" class="hover:text-brand-accent transition-colors" onclick="toggleMenu()">Reports</a>
+            <a href="volunteer.html" class="hover:text-brand-accent transition-colors" onclick="toggleMenu()">Join
+                Us</a>
+            <a href="contact.html" class="hover:text-brand-accent transition-colors" onclick="toggleMenu()">Contact</a>
+
+            <a href="donate.html"
+                class="bg-brand-accent text-white px-10 py-4 rounded-full shadow-xl shadow-orange-900/20"
+                onclick="toggleMenu()"><i
+                    class="fa-solid fa-hand-holding-heart group-hover:rotate-6 transition-transform"></i> Donate</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 sm:pt-40 pb-12 sm:pb-20 px-4 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 sm:gap-16 items-center">
+                <div class="space-y-6 sm:space-y-8 text-center lg:text-left">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-50 border border-purple-100 text-brand-primary text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] animate-bounce">
+                        <span class="w-2 h-2 rounded-full bg-brand-primary"></span>
+                        Join the Movement
+                    </div>
+                    <h1
+                        class="text-4xl sm:text-5xl md:text-7xl font-black leading-[1.1] tracking-tight text-brand-deep">
+                        Become a <span class="gradient-text">Catalyst</span> for Change.
+                    </h1>
+                    <p
+                        class="text-brand-deep/70 text-base sm:text-lg md:text-xl leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Volunteering with IRSC isn't just about giving time; it's about building bridges between
+                        communities and fostering inter-religious harmony across India.
+                    </p>
+
+                    <div
+                        class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 sm:gap-6 pt-4">
+                        <div class="flex -space-x-3">
+                            <img class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-4 border-brand-surface bg-slate-200"
+                                src="https://i.pravatar.cc/100?u=1" alt="v1">
+                            <img class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-4 border-brand-surface bg-slate-200"
+                                src="https://i.pravatar.cc/100?u=2" alt="v2">
+                            <img class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-4 border-brand-surface bg-slate-200"
+                                src="https://i.pravatar.cc/100?u=3" alt="v3">
+                            <div
+                                class="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full border-4 border-brand-surface bg-brand-teal text-white text-[10px] sm:text-xs font-bold">
+                                1200+</div>
+                        </div>
+                        <div class="text-sm font-semibold text-center sm:text-left">
+                            <div class="text-brand-deep">Active Volunteers</div>
+                            <div class="text-brand-teal">Across 12 States</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative w-full max-w-xl lg:max-w-4xl mx-auto mt-8 lg:mt-0 px-4 sm:px-12 lg:px-0">
+
+                    <!-- Background Decorative Blobs: Visible across screens with scaled sizes -->
+                    <div
+                        class="absolute -top-6 -right-6 md:-top-10 md:-right-10 w-32 h-32 md:w-64 md:h-64 bg-purple-200 rounded-full blur-2xl md:blur-3xl opacity-50 animate-pulse">
+                    </div>
+                    <div
+                        class="absolute -bottom-6 -left-6 md:-bottom-10 md:-left-10 w-32 h-32 md:w-64 md:h-64 bg-blue-100 rounded-full blur-2xl md:blur-3xl opacity-50">
+                    </div>
+
+                    <!-- Image Wrapper: Responsive rotation and padding -->
+                    <div
+                        class="relative bg-white p-2 md:p-3 rounded-[32px] md:rounded-[48px] shadow-1xl rotate-2 md:rotate-3 transform hover:rotate-0 transition-all duration-700">
+
+                        <!-- Hero Image: Responsive height using Aspect Ratio or fixed clamps -->
+                        <img src="./assets/images/home.png" alt="Volunteer"
+                            onerror="this.src='https://via.placeholder.com/800x500?text=Volunteer+Image'"
+                            class="rounded-[28px] md:rounded-[40px] w-full h-[300px] sm:h-[400px] lg:h-[500px] object-cover">
+
+                        <!-- Floating Badge: Repositioned and resized for mobile -->
+                        <div
+                            class="absolute -bottom-6 -left-4 md:bottom-12 md:-left-8 bg-brand-primary text-white p-4 md:p-6 rounded-2xl md:rounded-3xl shadow-xl animate-float z-10">
+                            <p class="text-2xl md:text-4xl font-black leading-none">10k+</p>
+                            <p class="text-[10px] md:text-xs uppercase font-bold tracking-widest opacity-80 mt-1">Lives
+                                Impacted</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Content -->
+    <main class="pb-20 sm:pb-30 px-4">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+            <!-- Left Column: Info & Perks -->
+            <div class="lg:col-span-5 space-y-6 sm:space-y-12 order-2 lg:order-1">
+                <!-- Quote -->
+                <div
+                    class="bg-brand-deep p-4 sm:p-4 rounded-[2rem] sm:rounded-[32px] text-white overflow-hidden relative group min-h-[250px] sm:min-h-[200px] flex items-center">
+
+                    <div class="absolute top-0 right-0 p-2 opacity-10 group-hover:rotate-12 transition-transform">
+                        <i class="fa-solid fa-quote-right text-6xl sm:text-8xl"></i>
+                    </div>
+
+                    <div
+                        class="quote-slide transition-opacity duration-1000 opacity-100 absolute inset-0 p-6 sm:p-8 flex flex-col justify-center">
+                        <p class="text-base sm:text-lg font-medium italic mb-6 relative z-10">
+                            "The highest form of service is to awaken the humanity in others."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-slate-700 overflow-hidden shrink-0 border-2 border-white/20">
+                                <img src="./assets/images/ravindranath.jpeg" alt="Rabindranath Tagore"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm sm:text-base">Rabindranath Tagore</p>
+                                <p class="text-[12px] text-brand-teal font-bold">First Asian
+                                    Nobel Prize winner in Literature (1913)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="quote-slide transition-opacity duration-1000 opacity-0 absolute inset-0 p-6 sm:p-8 flex flex-col justify-center">
+                        <p class="text-base sm:text-lg font-medium italic mb-6 relative z-10">
+                            “If we have no peace, it is because we have forgotten that we belong to each other.”
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-slate-700 overflow-hidden shrink-0 border-2 border-white/20">
+                                <img src="./assets/images/Mother_Teresa.jpg" alt="Mother Teresa"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm sm:text-base">Mother Teresa</p>
+                                <p class="text-[12px] sm:text-[12px] text-brand-teal font-bold">
+                                    Nobel Peace Prize (1913), Bharat Ratna Award (1980)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="quote-slide transition-opacity duration-1000 opacity-0 absolute inset-0 p-6 sm:p-8 flex flex-col justify-center">
+                        <p class="text-base sm:text-lg font-medium italic mb-6 relative z-10">
+                            “We may have different religions, different languages, different colored skin, but we all
+                            belong to one human race.”
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-slate-700 overflow-hidden shrink-0 border-2 border-white/20">
+                                <img src="./assets/images/Kofi Annan.jpeg" alt="Kofi Annan"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm sm:text-base">Kofi Atta Annan</p>
+                                <p class="text-[12px] sm:text-[12px] text-brand-teal font-bold">
+                                    Nobel Peace Prize (2001)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6 sm:space-y-8">
+                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-center lg:text-left">Why Volunteer?
+                    </h2>
+
+                    <!-- Feature Cards -->
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                        <div
+                            class="volunteer-card bg-white p-5 sm:p-6 rounded-[2rem] border border-slate-100 flex flex-col sm:flex-row gap-4 sm:gap-6 items-center text-center sm:text-left group">
+                            <div
+                                class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl sm:rounded-3xl bg-purple-50 flex items-center justify-center shrink-0 group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-users text-xl sm:text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg">Community Impact</h3>
+                                <p class="text-slate-500 text-xs sm:text-sm">Directly contribute to local
+                                    inter-religious peace projects.</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="volunteer-card bg-white p-5 sm:p-6 rounded-[2rem] border border-slate-100 flex flex-col sm:flex-row gap-4 sm:gap-6 items-center text-center sm:text-left group">
+                            <div
+                                class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl sm:rounded-3xl bg-teal-50 flex items-center justify-center shrink-0 group-hover:bg-brand-teal group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-bolt text-xl sm:text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg">Skill Development</h3>
+                                <p class="text-slate-500 text-xs sm:text-sm">Gain leadership, communication, and
+                                    organizing experience.</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="volunteer-card bg-white p-5 sm:p-6 rounded-[2rem] border border-slate-100 flex flex-col sm:flex-row gap-4 sm:gap-6 items-center text-center sm:text-left group sm:col-span-2 lg:col-span-1">
+                            <div
+                                class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl sm:rounded-3xl bg-orange-100 flex items-center justify-center shrink-0 group-hover:bg-brand-accent group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-shield-alt text-xl sm:text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg">Certification</h3>
+                                <p class="text-slate-500 text-xs sm:text-sm">Receive official recognition for your
+                                    social contributions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Widget -->
+                <div
+                    class="bg-brand-deep rounded-[1rem] sm:rounded-[2rem] p-4 sm:p-6 text-white relative overflow-hidden shadow-2xl shadow-purple-900/30">
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <h4 class="text-lg sm:text-xl font-black">Quick Stats</h4>
+                                <p class="text-purple-300/60 text-[10px] font-bold uppercase tracking-widest">Global
+                                    Network</p>
+                            </div>
+                            <div
+                                class="w-10 h-10 sm:w-12 sm:h-12 bg-white/10 rounded-xl sm:rounded-2xl flex items-center justify-center">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white/5 p-2 rounded-xl sm:rounded-2xl border border-white/10">
+                                <span class="text-xl sm:text-2xl font-black block">1,200+</span>
+                                <span class="text-[10px] sm:text-[12px] text-purple-200">Active Volunteers</span>
+                            </div>
+                            <div class="bg-white/5 p-2 rounded-xl sm:rounded-2xl border border-white/10">
+                                <span class="text-xl sm:text-2xl font-black block">45</span>
+                                <span class="text-[10px] sm:text-[12px] text-purple-200">Live Projects</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-12 -right-12 w-48 h-48 bg-brand-primary/20 blur-3xl rounded-full">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Registration Form -->
+            <div class="lg:col-span-7 order-1 lg:order-2">
+                <div
+                    class="bg-white rounded-[2rem] sm:rounded-[3rem] p-6 sm:p-12 shadow-[0_40px_80px_-15px_rgba(0,0,0,0.08)] border border-slate-50">
+                    <div class="mb-8 sm:mb-10 text-center sm:text-left">
+                        <h2 class="text-2xl sm:text-3xl font-black tracking-tight mb-2">Registration Form</h2>
+                        <p class="text-slate-400 text-sm sm:text-base font-medium">Application takes ~2 minutes.</p>
+                    </div>
+
+                    <form id="volunteer-form" class="space-y-6 sm:space-y-8">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div class="space-y-1.5">
+                                <label
+                                    class="text-[10px] sm:text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] ml-2">Legal
+                                    Name</label>
+                                <input type="text" placeholder="Full name" name="name"
+                                    class="w-full bg-slate-50 border-2 border-transparent rounded-xl sm:rounded-2xl px-5 sm:px-6 py-2 sm:py-2 text-brand-deep outline-none focus:border-brand-primary/20 focus:bg-white transition-all"
+                                    required>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label
+                                    class="text-[10px] sm:text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] ml-2">Email
+                                    Address</label>
+                                <input type="email" placeholder="name@email.com" name="email"
+                                    class="w-full bg-slate-50 border-2 border-transparent rounded-xl sm:rounded-2xl px-5 sm:px-6 py-2 sm:py-2 text-brand-deep outline-none focus:border-brand-primary/20 focus:bg-white transition-all"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div class="space-y-1">
+                                <label
+                                    class="text-[10px] sm:text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] ml-2">WhatsApp
+                                    Number</label>
+                                <input type="tel" placeholder="+91 XXXXX XXXXX" name="number"
+                                    class="w-full bg-slate-50 border-2 border-transparent rounded-xl sm:rounded-2xl px-5 sm:px-6 py-2 sm:py-2 text-brand-deep outline-none focus:border-brand-primary/20 focus:bg-white transition-all"
+                                    required>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label
+                                    class="text-[10px] sm:text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] ml-2">City
+                                    / Location</label>
+                                <input type="text" placeholder="Your City" name="city"
+                                    class="w-full bg-slate-50 border-2 border-transparent rounded-xl sm:rounded-2xl px-5 sm:px-6 py-2 sm:py-2 text-brand-deep outline-none focus:border-brand-primary/20 focus:bg-white transition-all"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <label class="text-[11px] font-extrabold text-slate-400 uppercase tracking-widest ml-1">
+                                How would you like to get involved? (Select all that apply)
+                            </label>
+
+                            <div class="relative group">
+                                <div
+                                    class="w-full bg-[#F8FAFC] border-2 border-transparent rounded-2xl p-4 transition-all focus-within:ring-4 focus-within:ring-cyan-500/10 focus-within:border-cyan-500/20 shadow-inner">
+
+                                    <div
+                                        class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
+
+                                        <label
+                                            class="flex items-center gap-3 p-2 rounded-xl hover:bg-white transition-colors cursor-pointer group/item">
+                                            <input type="checkbox" name="roles" value="event"
+                                                class="w-5 h-5 rounded-md border-slate-300 text-cyan-600 focus:ring-cyan-500 transition-all cursor-pointer">
+                                            <span
+                                                class="text-sm text-slate-600 font-medium group-hover/item:text-cyan-700 transition-colors">Event
+                                                Volunteer</span>
+                                        </label>
+
+                                        <label
+                                            class="flex items-center gap-3 p-2 rounded-xl hover:bg-white transition-colors cursor-pointer group/item">
+                                            <input type="checkbox" name="roles" value="outreach"
+                                                class="w-5 h-5 rounded-md border-slate-300 text-cyan-600 focus:ring-cyan-500 transition-all cursor-pointer">
+                                            <span
+                                                class="text-sm text-slate-600 font-medium group-hover/item:text-cyan-700 transition-colors">Community
+                                                Outreach</span>
+                                        </label>
+
+                                        <label
+                                            class="flex items-center gap-3 p-2 rounded-xl hover:bg-white transition-colors cursor-pointer group/item">
+                                            <input type="checkbox" name="roles" value="digital"
+                                                class="w-5 h-5 rounded-md border-slate-300 text-cyan-600 focus:ring-cyan-500 transition-all cursor-pointer">
+                                            <span
+                                                class="text-sm text-slate-600 font-medium group-hover/item:text-cyan-700 transition-colors">Digital
+                                                / Social Media</span>
+                                        </label>
+
+                                        <label
+                                            class="flex items-center gap-3 p-2 rounded-xl hover:bg-white transition-colors cursor-pointer group/item">
+                                            <input type="checkbox" name="roles" value="fundraising"
+                                                class="w-5 h-5 rounded-md border-slate-300 text-cyan-600 focus:ring-cyan-500 transition-all cursor-pointer">
+                                            <span
+                                                class="text-sm text-slate-600 font-medium group-hover/item:text-cyan-700 transition-colors">Fundraising
+                                                Volunteer</span>
+                                        </label>
+
+                                        <label
+                                            class="flex items-center gap-3 p-2 rounded-xl hover:bg-white transition-colors cursor-pointer group/item">
+                                            <input type="checkbox" name="roles" value="interfaith"
+                                                class="w-5 h-5 rounded-md border-slate-300 text-cyan-600 focus:ring-cyan-500 transition-all cursor-pointer">
+                                            <span
+                                                class="text-sm text-slate-600 font-medium group-hover/item:text-cyan-700 transition-colors">Interfaith
+                                                Dialogue</span>
+                                        </label>
+
+                                        <label
+                                            class="flex items-center gap-3 p-2 rounded-xl hover:bg-white transition-colors cursor-pointer group/item">
+                                            <input type="checkbox" name="roles" value="field"
+                                                class="w-5 h-5 rounded-md border-slate-300 text-cyan-600 focus:ring-cyan-500 transition-all cursor-pointer">
+                                            <span
+                                                class="text-sm text-slate-600 font-medium group-hover/item:text-cyan-700 transition-colors">Field
+                                                Work Volunteer</span>
+                                        </label>
+
+                                        <label
+                                            class="flex items-center gap-3 p-2 rounded-xl hover:bg-white transition-colors cursor-pointer group/item">
+                                            <input type="checkbox" name="roles" value="technical"
+                                                class="w-5 h-5 rounded-md border-slate-300 text-cyan-600 focus:ring-cyan-500 transition-all cursor-pointer">
+                                            <span
+                                                class="text-sm text-slate-600 font-medium group-hover/item:text-cyan-700 transition-colors">Technical
+                                                / IT Support</span>
+                                        </label>
+
+                                        <label
+                                            class="flex items-center gap-3 p-2 rounded-xl hover:bg-white transition-colors cursor-pointer group/item">
+                                            <input type="checkbox" name="roles" value="any"
+                                                class="w-5 h-5 rounded-md border-slate-300 text-cyan-600 focus:ring-cyan-500 transition-all cursor-pointer">
+                                            <span
+                                                class="text-sm text-slate-600 font-medium group-hover/item:text-cyan-700 transition-colors text-cyan-600">Any
+                                                Role (Open to Serve)</span>
+                                        </label>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1">
+                            <label
+                                class="text-[10px] sm:text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] ml-2">Availability</label>
+                            <div class="flex flex-wrap gap-2 sm:gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="time" value="Weekends" class="peer sr-only" checked>
+                                    <span
+                                        class="px-4 py-1 sm:px-6 sm:py-3 rounded-lg sm:rounded-xl bg-slate-50 border-2 border-transparent peer-checked:border-brand-primary peer-checked:bg-purple-50 peer-checked:text-brand-primary transition-all block text-[11px] sm:text-sm font-bold">Weekends</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="time" value="Weekdays" class="peer sr-only">
+                                    <span
+                                        class="px-4 py-2 sm:px-6 sm:py-3 rounded-lg sm:rounded-xl bg-slate-50 border-2 border-transparent peer-checked:border-brand-primary peer-checked:bg-purple-50 peer-checked:text-brand-primary transition-all block text-[11px] sm:text-sm font-bold">Weekdays</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="time" value="Remote" class="peer sr-only">
+                                    <span
+                                        class="px-4 py-2 sm:px-6 sm:py-3 rounded-lg sm:rounded-xl bg-slate-50 border-2 border-transparent peer-checked:border-brand-primary peer-checked:bg-purple-50 peer-checked:text-brand-primary transition-all block text-[11px] sm:text-sm font-bold">Remote</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="time" value="Full-time" class="peer sr-only">
+                                    <span
+                                        class="px-4 py-2 sm:px-6 sm:py-3 rounded-lg sm:rounded-xl bg-slate-50 border-2 border-transparent peer-checked:border-brand-primary peer-checked:bg-purple-50 peer-checked:text-brand-primary transition-all block text-[11px] sm:text-sm font-bold">Full-Time</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="time" value="Flexible" class="peer sr-only">
+                                    <span
+                                        class="px-4 py-2 sm:px-6 sm:py-3 rounded-lg sm:rounded-xl bg-slate-50 border-2 border-transparent peer-checked:border-brand-primary peer-checked:bg-purple-50 peer-checked:text-brand-primary transition-all block text-[11px] sm:text-sm font-bold">Flexible</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1">
+                            <label
+                                class="text-[10px] sm:text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] ml-2">Motivation</label>
+                            <textarea rows="3" placeholder="Why do you want to join?" name="motivation"
+                                class="w-full bg-slate-50 border-2 border-transparent rounded-xl sm:rounded-2xl px-5 sm:px-6 py-3 sm:py-4 text-brand-deep outline-none focus:border-brand-primary/20 focus:bg-white transition-all resize-none text-sm sm:text-base"
+                                required></textarea>
+                        </div>
+                        <div class="flex items-start gap-4 p-3 bg-[#F8FAFC] rounded-2xl border border-slate-50">
+                            <input type="checkbox" id="privacy"
+                                class="mt-1.5 w-6 h-6 rounded border-slate-200 text-cyan-600 focus:ring-cyan-500 cursor-pointer"
+                                required>
+                            <label for="privacy" class="text-sm text-slate-500 leading-relaxed cursor-pointer">
+                                I I agree to the <a href="#" class="text-cyan-600 font-bold hover:underline">Privacy
+                                    Policy</a> and consent to the processing of my information for volunteer and
+                                communication purposes.
+                            </label>
+                        </div>
+
+                        <button type="submit"
+                            class="group w-full bg-brand-primary text-white py-3 sm:py-4 rounded-xl sm:rounded-2xl font-black text-base sm:text-lg flex items-center justify-center gap-3 shadow-xl shadow-purple-200 hover:bg-brand-deep transition-all transform hover:-translate-y-1 active:scale-[0.98]">
+                            SUBMIT APPLICATION
+                            <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+    <section class="relative py-12 px-4 lg:py-8 overflow-hidden bg-[#FDF6E3]">
+        <div class="absolute inset-0 opacity-[0.07] pointer-events-none select-none">
+            <svg class="w-full h-full" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+                <path d="M150,100 Q200,50 250,100 T350,100 M600,150 Q650,100 700,150 T800,150" fill="none"
+                    stroke="#1A202C" stroke-width="2" stroke-dasharray="4,8" />
+            </svg>
+        </div>
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-yellow-500/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+                <div class="lg:col-span-7 space-y-4">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/20 text-yellow-700 text-xs font-bold uppercase tracking-wider">
+                        <span class="relative flex h-2 w-2">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-yellow-500"></span>
+                        </span>
+                        Stay Updated
+                    </div>
+
+                    <h2 class="text-3xl md:text-5xl font-black text-[#1A202C] leading-[1.1] tracking-tight">
+                        Stay up-to-date with all our <br>
+                        <span class="text-yellow-600">latest developments and work.</span>
+                    </h2>
+
+                    <p class="text-lg text-gray-600 max-w-2xl leading-relaxed">
+                        Join the IRSC Council community. Register to receive our latest impact stories,
+                        interfaith initiatives, and global progress reports directly in your inbox.
+                    </p>
+
+                    <div class="flex items-center gap-2 text-sm font-semibold text-gray-500 italic pt-2">
+                        <i class="fa-solid fa-envelope-open-text text-yellow-600"></i>
+                        Join 5,000+ change-makers already receiving our news.
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="bg-white/60 backdrop-blur-md p-8 md:p-10 rounded-[32px] border border-white shadow-2xl">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-6">Be a Part of <span
+                                class="gradient-text text-3xl ml-2">IRSC</span></h4>
+
+                        <form class="space-y-4">
+                            <div class="relative">
+                                <input type="email" placeholder="Enter your email address"
+                                    class="w-full px-6 py-4 bg-white/80 border-2 border-gray-100 rounded-2xl outline-none focus:border-yellow-500 transition-all duration-300 text-gray-700 shadow-inner"
+                                    required>
+                            </div>
+
+                            <button type="submit"
+                                class="w-full py-4 bg-yellow-500 hover:bg-yellow-600 text-[#fff] font-black rounded-2xl shadow-lg shadow-yellow-500/30 transition-all duration-300 transform active:scale-95">
+                                SUBSCRIBE NOW
+                            </button>
+                        </form>
+
+                        <div class="mt-6 flex items-center gap-3 text-xs text-gray-500">
+                            <div class="h-1 w-1 rounded-full bg-green-500"></div>
+                            <span>Join Now, 5000+ change-makers already subscribed.</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 sm:py-16 bg-brand-deep text-white">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col items-center lg:flex-row justify-between gap-10 text-center lg:text-left">
+
+            <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-full border border-white/20">
+                    <img src="./assets/images/IRSC logo.png" alt="Logo" class="w-full h-full object-cover rounded-full">
+                </div>
+                <span class="text-lg sm:text-xl font-bold tracking-widest uppercase">IRSC COUNCIL</span>
+            </div>
+
+            <p class="text-purple-300/60 text-xs sm:text-sm font-medium order-3 lg:order-none">
+                © 2026 Inter-Religious Solidarity Council. Dignity for All.
+            </p>
+
+            <div class="flex flex-col items-center lg:items-end gap-8">
+
+                <div
+                    class="flex flex-wrap justify-center gap-6 sm:gap-10 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em]">
+                    <a href="#" class="hover:text-brand-teal transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-brand-teal transition-colors">Terms</a>
+                    <a href="#" class="hover:text-brand-teal transition-colors">Newsletter</a>
+                    <a href="#" class="hover:text-brand-teal transition-colors">Next UI</a>
+                </div>
+
+                <div class="flex items-center justify-center gap-4">
+                    <span class="text-white/80 font-medium text-sm md:text-base mr-2">
+                        Follow Us on:
+                    </span>
+
+                    <a href="#" target="_blank"
+                        class="w-10 h-10 bg-[#1877F2] rounded-xl flex items-center justify-center transition-all hover:brightness-110 active:scale-90 group"
+                        aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f text-sm transition-transform group-hover:scale-110"></i>
+                    </a>
+
+                    <a href="#" target="_blank"
+                        class="w-10 h-10 bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] rounded-xl flex items-center justify-center transition-all hover:brightness-110 active:scale-90 group"
+                        aria-label="Instagram">
+                        <i class="fa-brands fa-instagram text-sm transition-transform group-hover:scale-110"></i>
+                    </a>
+
+                    <a href="#" target="_blank"
+                        class="w-10 h-10 bg-black rounded-xl border border-white/10 flex items-center justify-center transition-all hover:brightness-125 active:scale-90 group"
+                        aria-label="X">
+                        <i class="fa-brands fa-x-twitter text-sm transition-transform group-hover:scale-110"></i>
+                    </a>
+
+                    <a href="#" target="_blank"
+                        class="w-10 h-10 bg-[#FF0000] rounded-xl flex items-center justify-center transition-all hover:brightness-110 active:scale-90 group"
+                        aria-label="YouTube">
+                        <i class="fa-brands fa-youtube text-sm transition-transform group-hover:scale-110"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+    <div class="fixed bottom-6 right-6 z-[200] font-sans">
+        <a href="donate.html" class="block">
+            <button id="comment-trigger"
+                class="bg-brand-primary text-white flex flex-col items-center justify-center w-14 h-14 rounded-full shadow-2xl hover:bg-brand-accent transition-all duration-300 group animate-heartbeat">
+
+                <i class="fa-solid fa-hand-holding-heart text-1xl"></i>
+                <span class="text-[8px] font-bold uppercase tracking-tight">Donate</span>
+            </button>
+        </a>
+    </div>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        function toggleMenu() {
+            const isOpen = mobileMenu.classList.contains('-translate-x-full');
+            if (isOpen) {
+                mobileMenu.classList.remove('-translate-x-full');
+                mobileMenu.classList.add('translate-x-0');
+                // Change to Close icon
+                menuIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>`;
+                document.body.classList.add('overflow-hidden'); // Prevent scroll
+            } else {
+                mobileMenu.classList.remove('translate-x-0');
+                mobileMenu.classList.add('-translate-x-full');
+                // Change back to Burger icon
+                menuIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>`;
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+    </script>
+    <script>
+        // Form Submission Simulation
+        document.getElementById('volunteer-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> PROCESSING...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> APPLICATION SENT!';
+                btn.classList.replace('bg-brand-primary', 'bg-green-500');
+                e.target.reset();
+            }, 1500);
+        });
+    </script>
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwXWguEzrRlTRRVjRbHEhpM-MD2-4ks6LIhGQigAISccLXaZcGR62s1LweIC5oMQQGu/exec'
+        const form = document.forms['volunteer-form']
+
+        form.addEventListener('submit', e => {
+            e.preventDefault()
+
+            const submitBtn = form.querySelector('button[type="submit"]')
+            submitBtn.disabled = true
+            submitBtn.innerHTML = "SENDING..."
+
+            // --- Checkboxes handle karne ka logic ---
+            const formData = new FormData(form)
+            const roles = []
+            // Sabhi checked "roles" ko array mein dalo
+            form.querySelectorAll('input[name="roles"]:checked').forEach(cb => {
+                roles.push(cb.nextElementSibling.innerText.trim())
+            })
+            // Purane roles data ko comma separated string se replace karo
+            formData.set('roles', roles.join(', '))
+            // ---------------------------------------
+
+            fetch(scriptURL, { method: 'POST', body: formData })
+                .then(response => {
+                    alert("Thank you! Your data and roles have been saved successfully. Welcome to IRSC!")
+                    submitBtn.disabled = false
+                    submitBtn.innerHTML = "SUBMIT APPLICATION"
+                    form.reset()
+                })
+                .catch(error => {
+                    alert("Oops! Something went wrong. Please try again.")
+                    submitBtn.disabled = false
+                    submitBtn.innerHTML = "SUBMIT APPLICATION"
+                })
+        })
+    </script>
+</body>
+
+</html>
